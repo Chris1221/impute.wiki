@@ -1,4 +1,4 @@
-1. Reference Panel
+## Reference Panel
 
 Similar to the NEAM imputation, we choose an earlier release of 1000G due to known problems with current releases. Note that the reference data is found at 
 
@@ -10,6 +10,29 @@ The folder contains
 - `*.haplotype.gz`
 - `genetic_map_*`
 
-2. Quality Control 
+## Quality Control 
 
-2.1 Chromosome Splitting
+#### Chromosome Splitting
+
+To make the imputation more parallel, we will split up the original dataset into individual chromosomes. 
+
+First, navigate to the `impute` directory and switch to the **KIS3** branch:
+
+```
+$ cd /path/to/impute
+$ git checkout KIS3
+```
+
+The code required for splitting the chromosomes is found in two files (master / slave)
+
+```
+app/split_by_chr.sh
+app/m_split_by_chr.sh
+```
+
+Run the master script to submit all jobs
+
+```
+$ bash app/m_split_by_chr.sh
+```
+
