@@ -1,0 +1,1 @@
+Ⓒ Christopher Cole 2015
