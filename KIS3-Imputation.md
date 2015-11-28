@@ -63,5 +63,25 @@ app/m_split_by_chr2.sh
 app/m_align_check.sh
 ```
 
-which runs through without issue. 
+which runs through without issue. Now we find any alignment issues and pipe them to two different files, the first will be flipped and the second will be excluded:
+
+```
+app/find_flips2.sh
+```
+
+**Note:** *I messed and and the order is reversed for now, so 2 comes first. I will fix this.*
+
+After finding the flipped sites, we flip them in the original files:
+
+```
+app/m_flip_strands.sh
+```
+
+We now check the alignment again and exclude all issues (flipping again won't do anything). 
+
+```
+app/find_flips.sh
+```
+
+This now creates an exhaustive exclusion list that can be used in the subsequent pre-phasing.  
 
