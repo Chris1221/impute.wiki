@@ -36,3 +36,32 @@ Run the master script to submit all jobs
 $ bash app/m_split_by_chr.sh
 ```
 
+After splitting by chromosome, we check the alignment of the data against the reference panel:
+
+```
+app/align_check.sh
+app/m_align_check.sh
+```
+
+However, we get errors complaining about duplicated SNPs. We want to eliminate duplicated SNPs, preferentially eliminating the `exm` SNPs. We remove all chromosomal files and residual log files with
+
+```
+rm -f neam_alignment_chr*.log
+rm -f KIS3_AA_QC_complete_150731_chr*.*
+```
+
+We now want to remove the duplicated sites, done with
+
+```
+app/remove_dups.R
+```
+
+This creates a file named `exclude_snp_list.txt` with 19538 duplicated SNPs that will be removed from the analysis. We then split the data by chromosome again, and redo the alignment check:
+
+```
+app/m_split_by_chr2.sh
+app/m_align_check.sh
+```
+
+which runs through without issue. 
+
