@@ -121,17 +121,17 @@ Which is an R script which chunks each of the chromosomes into 5MB chunks (as re
 (*_region.start.region.end_diplotype_ordering)
 ```
 
-We save each of the process files in a separate folder, remove them from the original folder, and cat all of the genotypes together into separate chromosome files for easy parallelization. Ensure `grep` ReGeX uses regular ticks, not back ticks. 
+We save each of the process files in a separate folder, remove them from the original folder, and cat all of the genotypes together into separate chromosome files for easy parallelization. Ensure `grep` ReGeX uses regular ticks, not back ticks, double quotes for variable expansion
 
 ```bash
 cd /scratch/hpc2862/CAMH/jen/KIS3_AA/out
 rsync -a --stat --progress2 * ../process/
-ls -1 | grep 'info\|summary\|warnings\|diplotype' | rm -f 
+ls | grep 'info\|summary\|warnings\|diplotype' | xargs -d"\n" rm 
 
 mkdir ../final
 for CHR in $(seq 1 22)
 do
-    ls -1 | grep '_chr${CHR}.flipped' | cat > ../final/KIS3.imputed.chr${CHR}.gen
+    ls | grep "_chr${CHR}.flipped" | xargs -d"\n" cat > ../final/KIS3.imputed.chr${CHR}.gen
 done
 
 cp -R ../final ../KIS3_AA_imputed
