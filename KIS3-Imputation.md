@@ -18,54 +18,54 @@ To make the imputation more parallel, we will split up the original dataset into
 
 First, navigate to the `impute` directory and switch to the **KIS3** branch:
 
-```
+```bash
 $ cd /path/to/impute
 $ git checkout KIS3
 ```
 
 The code required for splitting the chromosomes is found in two files (master / slave)
 
-```
+```bash
 app/split_by_chr.sh
 app/m_split_by_chr.sh
 ```
 
 Run the master script to submit all jobs
 
-```
+```bash
 $ bash app/m_split_by_chr.sh
 ```
 
 After splitting by chromosome, we check the alignment of the data against the reference panel:
 
-```
+```bash
 app/align_check.sh
 app/m_align_check.sh
 ```
 
 However, we get errors complaining about duplicated SNPs. We want to eliminate duplicated SNPs, preferentially eliminating the `exm` SNPs. We remove all chromosomal files and residual log files with
 
-```
+```bash
 rm -f neam_alignment_chr*.log
 rm -f KIS3_AA_QC_complete_150731_chr*.*
 ```
 
 We now want to remove the duplicated sites, done with
 
-```
+```bash
 app/remove_dups.R
 ```
 
 This creates a file named `exclude_snp_list.txt` with 19538 duplicated SNPs that will be removed from the analysis. We then split the data by chromosome again, and redo the alignment check:
 
-```
+```bash
 app/m_split_by_chr2.sh
 app/m_align_check.sh
 ```
 
 which runs through without issue. Now we find any alignment issues and pipe them to two different files, the first will be flipped and the second will be excluded:
 
-```
+```bash
 app/find_flips2.sh
 ```
 
@@ -73,13 +73,13 @@ app/find_flips2.sh
 
 After finding the flipped sites, we flip them in the original files:
 
-```
+```bash
 app/m_flip_strands.sh
 ```
 
 We now check the alignment again and exclude all issues (flipping again won't do anything). 
 
-```
+```bash
 app/find_flips.sh
 ```
 
@@ -89,14 +89,14 @@ This now creates an exhaustive exclusion list that can be used in the subsequent
 
 The pre-phasing is very simple, involving only one script.  Specify the correct parameters and run
 
-```
+```bash
 app/m_prephase.sh
 app/prephase.sh
 ```
 
 This creates two output files for each chromosome:
 
-```
+```bash
 *.haps
 *.sample
 ```
@@ -107,13 +107,13 @@ which will be used in the subsequent imputation.
 
 Specify chromosomal boundaries in `assets/chromosomal_boundaries.txt` or use the defaults. Run 
 
-```
+```bash
 app/m_impute.R
 ```
 
 Which is an R script which chunks each of the chromosomes into 5MB chunks (as recommended by `Impute2`) and joins together boundary regions, as they are known to have detrimentally low SNP density. The script takes these into account and submits a separate job to the cluster for each chunk. After running, this produces four (plus one) files for each chunk.
 
-```
+```bash
 *_region.start.region.end
 *_region.start.region.end_info
 *_region.start.region.end_info_by_sample
