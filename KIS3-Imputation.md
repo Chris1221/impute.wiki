@@ -123,7 +123,7 @@ Which is an R script which chunks each of the chromosomes into 5MB chunks (as re
 
 We save each of the process files in a separate folder, remove them from the original folder, and cat all of the genotypes together into separate chromosome files for easy parallelization. Ensure `grep` ReGeX uses regular ticks, not back ticks. 
 
-```
+```bash
 cd /scratch/hpc2862/CAMH/jen/KIS3_AA/out
 rsync -a --stat --progress2 * ../process/
 ls -1 | grep 'info\|summary\|warnings\|diplotype' | rm -f 
