@@ -83,5 +83,60 @@ We now check the alignment again and exclude all issues (flipping again won't do
 app/find_flips.sh
 ```
 
-This now creates an exhaustive exclusion list that can be used in the subsequent pre-phasing.  
+This now creates an exhaustive exclusion list that can be used in the subsequent pre-phasing.
 
+## PrePhasing
+
+The pre-phasing is very simple, involving only one script.  Specify the correct parameters and run
+
+```
+app/m_prephase.sh
+app/prephase.sh
+```
+
+This creates two output files for each chromosome:
+
+```
+*.haps
+*.sample
+```
+
+which will be used in the subsequent imputation.
+
+## Imputation
+
+Specify chromosomal boundaries in `assets/chromosomal_boundaries.txt` or use the defaults. Run 
+
+```
+app/m_impute.R
+```
+
+Which is an R script which chunks each of the chromosomes into 5MB chunks (as recommended by `Impute2`) and joins together boundary regions, as they are known to have detrimentally low SNP density. The script takes these into account and submits a separate job to the cluster for each chunk. After running, this produces four (plus one) files for each chunk.
+
+```
+*_region.start.region.end
+*_region.start.region.end_info
+*_region.start.region.end_info_by_sample
+*_region.start.region.end_warnings
+(*_region.start.region.end_diplotype_ordering)
+```
+
+We save each of the process files in a separate folder, remove them from the original folder, and cat all of the genotypes together into separate chromosome files for easy parallelization. Ensure `grep` ReGeX uses regular ticks, not back ticks. 
+
+```
+cd /scratch/hpc2862/CAMH/jen/KIS3_AA/out
+rsync -a --stat --progress2 * ../process/
+ls -1 | grep 'info\|summary\|warnings\|diplotype' | rm -f 
+
+mkdir ../final
+for CHR in $(seq 1 22)
+do
+    ls -1 | grep '_chr${CHR}.flipped' | cat > ../final/KIS3.imputed.chr${CHR}.gen
+done
+
+cp -R ../final ../KIS3_AA_imputed
+cp #sample files?
+gzip ../KIS3_AA_imputed #check this
+```
+
+This produces our final files. 
