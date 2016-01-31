@@ -1,5 +1,7 @@
 # Imputation of multiple data sets
 
+Note: This document is written in markdown and is rendered at https://github.com/Chris1221/impute/wiki/General-Imputation-Procedure 
+
 ## Author Affiliations
 
 - **Name:** Christopher B. Cole
