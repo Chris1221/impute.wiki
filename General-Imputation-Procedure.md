@@ -5,8 +5,7 @@ Note: This document is written in markdown and is rendered at https://github.com
 ## Author Affiliations
 
 - **Name:** Christopher B. Cole
-- **Email 1:** Chris.c.1221@gmail.com
-- **Email 2:** Ccole019@uottawa.ca
+- **Email 1:** Chris dot c dot 1221 at gmail dot com
 - **Degrees**: None
 - **Affiliation 1:** Department of Biology, University of Ottawa, Ottawa, Canada
 - **Affiliation 2:** Statistical Genetics Group, Centre for Addiction and Mental Health, Toronto, Canada
